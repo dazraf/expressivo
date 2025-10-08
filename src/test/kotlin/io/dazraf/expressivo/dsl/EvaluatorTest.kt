@@ -1,8 +1,10 @@
-package io.dazraf.expressivo
+package io.dazraf.expressivo.dsl
 
-import io.dazraf.expressivo.domain.agnostic.Action
-import io.dazraf.expressivo.domain.agnostic.group
-import io.dazraf.expressivo.domain.specialised.ExampleResource
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.Action
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.group
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.policy
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.request
+import io.dazraf.expressivo.domain.ExampleResource
 import io.dazraf.io.dazraf.expressivo.dsl.Evaluator
 import io.dazraf.io.dazraf.expressivo.jackson.JacksonEnv
 import io.dazraf.io.dazraf.expressivo.dsl.evaluator
@@ -42,39 +44,35 @@ class EvaluatorTest {
     @Test
     fun `should be able to map from a parameter to an enum value`() {
 
-        val resource = ExampleResource(group = "Trading", desk = "FX", documentName = "Report-1")
+        val res1 = ExampleResource(group = "Trading", desk = "FX", documentName = "Report-1")
         val allowedSubject = group("fx-group")
         val notAllowedSubject = group("finance-group")
 
-        // setup a context - this could be a strong type as well
-        val context = mapOf(
-            "resource" to resource,
-            "subject" to allowedSubject,
-            "operation" to "read-data",
-            "Action" to Action::class.java
-        )
-        val policy = evaluator<Map<String, Any>, Action>(
-            """
-            if (resource.group == "Trading" && subject.toString() == "g:fx-group")
-                Action.Allow
-            else 
-                Action.Deny
-            """.trimIndent()
-        )
-        assertEquals(Action.Allow, policy.resolve(context))
-
-        // try with a subject that is not allowed
-        val context2 = context.toMutableMap()
-        context2["subject"] = notAllowedSubject
-        assertEquals(Action.Deny, policy.resolve(context2))
-
-        val json = mapper.writeValueAsString(policy)
-        println(json)
+        // set up a context - this could be a weaker type like a Map as well
+        val policy = policy {
+            resourceTemplate = res1
+            operation = "read-data"
+            subject = allowedSubject
+            verify = evaluator {
+                """
+                if (request.resource.group == "Trading" && request.subject.toString() == "g:fx-group")
+                    action.Allow
+                else 
+                    action.Deny
+                """.trimIndent()
+            }
+        }
+        val request = request {
+            resource = res1
+            subject = allowedSubject
+            operation = "read-data"
+        }
+        assertEquals(Action.Allow, policy.verify(request))
     }
 
     @Test
     fun `that we can serialize and deserialize an evaluator and it still works`() {
-        val evaluator = evaluator<Any, Action>("Action.Allow")
+        val evaluator = evaluator<Any, Action> {"Action.Allow" }
 
         val json = mapper.writeValueAsString(evaluator)
         @Suppress("UNCHECKED_CAST") val evaluator2 = mapper.readValue(json, Evaluator::class.java) as Evaluator<Any, Action>

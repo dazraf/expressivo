@@ -1,4 +1,4 @@
-package io.dazraf.expressivo.domain.agnostic
+package io.dazraf.io.dazraf.expressivo.domain.agnostic
 
 data class Request<Resource : Any, Operation : Any>(
     val resource: Resource,

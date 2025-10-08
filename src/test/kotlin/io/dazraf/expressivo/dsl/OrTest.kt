@@ -1,4 +1,4 @@
-package io.dazraf.expressivo
+package io.dazraf.expressivo.dsl
 
 import io.dazraf.io.dazraf.expressivo.dsl.constant
 import io.dazraf.io.dazraf.expressivo.dsl.or

@@ -15,5 +15,5 @@ data class Evaluator<in C, V: Any>(val script: String, val resultClass: KClass<V
     }
 }
 
-inline fun <C, reified V: Any> evaluator(script: String): Evaluator<C, V> =
-    Evaluator(script, V::class)
+inline fun <C, reified V: Any> evaluator(scriptProvider: () -> String): Evaluator<C, V> =
+    Evaluator(scriptProvider(), V::class)

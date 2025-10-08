@@ -1,28 +1,32 @@
-package io.dazraf.expressivo.domain.agnostic
+package io.dazraf.io.dazraf.expressivo.domain.agnostic
 
 import io.dazraf.io.dazraf.expressivo.dsl.Getter
 
 data class VerificationPayload<Resource: Any, Operation: Any>(
     val request: Request<Resource, Operation>,
-    val verificationContext: VerificationContext
-)
+    val policy: Policy<Resource,Operation>
+) {
+    val action: Class<Action> = Action::class.java
+}
 
 data class Policy<Resource : Any, Operation : Any>(
-    val resource: Resource,
+    val name: String,
+    val description: String,
+    val resourceTemplate: Resource,
     val operation: Operation,
-    val subject: Subject,
     val verifier: Getter<VerificationPayload<Resource, Operation>, Action>
 ) {
-    fun verify(request: Request<Resource, Operation>, verificationContext: VerificationContext): Action {
-        val payload = VerificationPayload(request, verificationContext)
+    fun verify(request: Request<Resource, Operation>): Action {
+        val payload = VerificationPayload(request = request, policy =this)
         return verifier.resolve(payload)
     }
 }
 
 class PolicyBuilder<R : Any, O : Any> {
-    lateinit var resource: R
+    var name: String = ""
+    var description: String = ""
+    lateinit var resourceTemplate: R
     lateinit var operation: O
-    lateinit var subject: Subject
     lateinit var verify: Getter<VerificationPayload<R, O>, Action>
 }
 
@@ -30,9 +34,10 @@ fun <R : Any, O : Any> policy(block: PolicyBuilder<R, O>.() -> Unit): Policy<R, 
     val builder = PolicyBuilder<R, O>()
     builder.apply(block)
     return Policy(
-        builder.resource,
+        builder.name,
+        builder.description,
+        builder.resourceTemplate,
         builder.operation,
-        builder.subject,
         builder.verify
     )
 }

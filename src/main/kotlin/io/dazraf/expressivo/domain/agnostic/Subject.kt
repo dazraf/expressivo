@@ -1,4 +1,4 @@
-package io.dazraf.expressivo.domain.agnostic
+package io.dazraf.io.dazraf.expressivo.domain.agnostic
 
 sealed interface Subject {
     companion object {
@@ -6,7 +6,7 @@ sealed interface Subject {
         fun group(id: String): Subject = Group(id)
     }
 
-    data class User(val id: String) : Subject {
+    data class User(val id: String, val groups: List<Group> = emptyList()) : Subject {
         override fun toString(): String {
             return "u:${id}"
         }
@@ -19,5 +19,5 @@ sealed interface Subject {
     }
 }
 
-fun user(id: String): Subject = Subject.user(id)
+fun user(id: String, groups: List<Subject.Group> = emptyList()): Subject = Subject.user(id)
 fun group(id: String): Subject = Subject.group(id)

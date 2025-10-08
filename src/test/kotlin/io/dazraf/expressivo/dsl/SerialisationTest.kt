@@ -1,4 +1,4 @@
-package io.dazraf.expressivo
+package io.dazraf.expressivo.dsl
 
 import org.junit.jupiter.api.Test
 

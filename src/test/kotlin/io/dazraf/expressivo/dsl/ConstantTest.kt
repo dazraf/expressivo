@@ -1,9 +1,9 @@
-package io.dazraf.expressivo
+package io.dazraf.expressivo.dsl
 
-import io.dazraf.expressivo.domain.agnostic.Action
-import io.dazraf.expressivo.domain.specialised.ExampleResource
-import io.dazraf.expressivo.domain.agnostic.Subject.Companion.group
-import io.dazraf.expressivo.domain.agnostic.Request
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.Action
+import io.dazraf.expressivo.domain.ExampleResource
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.Subject.Companion.group
+import io.dazraf.io.dazraf.expressivo.domain.agnostic.Request
 import io.dazraf.io.dazraf.expressivo.dsl.Constant
 import io.dazraf.io.dazraf.expressivo.jackson.JacksonEnv
 import io.dazraf.io.dazraf.expressivo.dsl.constant
@@ -18,7 +18,6 @@ class ConstantTest {
     fun `that we can serialize and deserialize a constant`() {
         val constant = constant(42)
         val json = JacksonEnv.mapper.writeValueAsString(constant)
-        println(json)
         val constant2 = mapper.readValue(json, Constant::class.java)
         assertEquals(constant, constant2)
         assertEquals(42, constant.resolve(Unit))
