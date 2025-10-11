@@ -1,5 +1,6 @@
-package io.dazraf.expressivo.authorisation
+package io.dazraf.expressivo.authorisation.client.embedded
 
+import io.dazraf.expressivo.authorisation.core.Action
 import io.dazraf.expressivo.authorisation.core.Policy
 import io.dazraf.expressivo.authorisation.core.PolicyBuilder
 import io.dazraf.expressivo.authorisation.core.PolicyRepository
@@ -20,6 +21,13 @@ data class InMemoryPolicyRepository<Resource : Any, Operation : Any>(
         return policies.values.filter { policy ->
             policy.resourceAttributes.matches(request.resource, resourceMapper) && policy.operation == request.operation
         }
+    }
+
+    override fun verifyRequest(request: Request<Resource, Operation>): Action {
+        return findPolicies(request).stream()
+            .map { policy -> policy.evaluate(request) }
+            .filter { it == Action.Deny }
+            .findFirst().orElse(Action.Allow)
     }
 
     override fun createPolicy(block: PolicyBuilder<Resource, Operation>.() -> Unit): Policy<Resource, Operation> {

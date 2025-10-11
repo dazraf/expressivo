@@ -1,3 +1,0 @@
-package io.dazraf.expressivo.authorisation
-
-interface AuthorisationClientConfig
