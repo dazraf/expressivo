@@ -1,4 +1,4 @@
-package io.dazraf.expressivo.domain
+package io.dazraf.expressivo.authorisation
 
 /**
  * A resource represents an entity within a system that can be accessed or manipulated.

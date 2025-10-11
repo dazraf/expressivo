@@ -1,11 +1,10 @@
 package io.dazraf.expressivo.dsl
 
-import io.dazraf.expressivo.domain.ExampleResource
-import io.dazraf.io.dazraf.expressivo.dsl.and
-import io.dazraf.io.dazraf.expressivo.dsl.constant
-import io.dazraf.io.dazraf.expressivo.dsl.evaluator
-import io.dazraf.io.dazraf.expressivo.dsl.resolve
+import com.fasterxml.jackson.module.kotlin.readValue
+import io.dazraf.expressivo.authorisation.ExampleResource
+import io.dazraf.expressivo.jackson.JacksonEnv.mapper
 import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class AndTest {
@@ -32,5 +31,13 @@ class AndTest {
         val isFinanceReporting = isOk and isFinance and isReporting
 
         Assertions.assertTrue(isFinanceReporting.resolve(resource))
+    }
+
+    @Test
+    fun `that we can serialize`() {
+        val and = constant(true) and constant(false)
+        val json = mapper.writeValueAsString(and)
+        val and2 = mapper.readValue<And<*>>(json)
+        assertEquals(and, and2)
     }
 }

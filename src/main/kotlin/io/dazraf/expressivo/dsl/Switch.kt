@@ -1,26 +1,34 @@
-package io.dazraf.io.dazraf.expressivo.dsl
+package io.dazraf.expressivo.dsl
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo
+import com.fasterxml.jackson.annotation.JsonTypeName
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "@type")
+@JsonTypeName("switch")
 data class Switch<Context, ConditionValue, Output>(
     val condition: Getter<Context, ConditionValue>,
-    val cases: Map<ConditionValue, Getter<Context, Output>>,
+    val cases: List<CaseMapper<Context, ConditionValue, Output>>,
     val default: Getter<Context, Output>? = null
 ) : Getter<Context, Output> {
+    private val caseMap = cases.associate { it.case to it.output }
+
     override fun resolve(context: Context): Output {
         val conditionValue = condition.resolve(context)
-        val case = cases[conditionValue]
+        val case = caseMap[conditionValue]
         return case?.resolve(context) ?: default?.resolve(context)
         ?: throw IllegalStateException("No case matched and no default provided for condition value: $conditionValue")
     }
 }
 
+data class CaseMapper<Context, ConditionValue, Output>(val case: ConditionValue, val output: Getter<Context, Output>)
 class SwitchBuilder<Context, ConditionValue, Output>(
     private val condition: Getter<Context, ConditionValue>
 ) {
-    private val cases: MutableMap<ConditionValue, Getter<Context, Output>> = mutableMapOf()
+    private val cases: MutableList<CaseMapper<Context, ConditionValue, Output>> = mutableListOf()
     private var default: Getter<Context, Output>? = null
 
     fun case(value: ConditionValue, fn: () -> Getter<Context, Output>) {
-        cases[value] = fn()
+        cases.add(CaseMapper(value, fn()))
     }
 
     fun default(fn: () -> Getter<Context, Output>) {

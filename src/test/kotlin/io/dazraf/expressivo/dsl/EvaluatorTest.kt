@@ -1,24 +1,28 @@
 package io.dazraf.expressivo.dsl
 
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.Action
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.group
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.policy
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.request
-import io.dazraf.expressivo.domain.ExampleResource
-import io.dazraf.io.dazraf.expressivo.dsl.Evaluator
-import io.dazraf.io.dazraf.expressivo.jackson.JacksonEnv
-import io.dazraf.io.dazraf.expressivo.dsl.evaluator
-import org.junit.jupiter.api.Assertions.*
+import com.fasterxml.jackson.module.kotlin.readValue
+import io.dazraf.expressivo.authorisation.ExampleResource
+import io.dazraf.expressivo.authorisation.agnostic.Action
+import io.dazraf.expressivo.authorisation.agnostic.Policy
+import io.dazraf.expressivo.authorisation.core.Request
+import io.dazraf.expressivo.authorisation.core.SubjectInGroup
+import io.dazraf.expressivo.authorisation.core.defaultResourceMapper
+import io.dazraf.expressivo.authorisation.core.group
+import io.dazraf.expressivo.authorisation.agnostic.policy
+import io.dazraf.expressivo.authorisation.core.request
+import io.dazraf.expressivo.authorisation.core.user
+import io.dazraf.expressivo.jackson.JacksonEnv.mapper
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
 class EvaluatorTest {
-    private val mapper = JacksonEnv.mapper
 
     data class AdditionParams(val x: Int, val y: Int)
 
     @Test
     fun `should evaluate script and return result as Int`() {
-        val provider = Evaluator<AdditionParams, Int>("x + y", Int::class)
+        val provider = Evaluator<AdditionParams, Int>("x + y", Int::class.java)
         val context = AdditionParams(2, 3)
         val result = provider.resolve(context)
         assertEquals(5, result)
@@ -26,7 +30,7 @@ class EvaluatorTest {
 
     @Test
     fun `should throw ClassCastException if result type does not match`() {
-        val provider = Evaluator<AdditionParams, String>("x + y", String::class)
+        val provider = Evaluator<AdditionParams, String>("x + y", String::class.java)
         val context = AdditionParams(2, 3)
         assertThrows(ClassCastException::class.java) {
             provider.resolve(context)
@@ -35,48 +39,59 @@ class EvaluatorTest {
 
     @Test
     fun `should evaluate script and return result as String`() {
-        val provider = Evaluator<AdditionParams, String>("'sum=' + (x + y)", String::class)
+        val provider = Evaluator<AdditionParams, String>("'sum=' + (x + y)", String::class.java)
         val context = AdditionParams(2, 3)
         val result = provider.resolve(context)
         assertEquals("sum=5", result)
     }
 
+    @Suppress("UNCHECKED_CAST")
     @Test
     fun `should be able to map from a parameter to an enum value`() {
-
         val res1 = ExampleResource(group = "Trading", desk = "FX", documentName = "Report-1")
         val allowedSubject = group("fx-group")
-        val notAllowedSubject = group("finance-group")
+        group("finance-group")
 
         // set up a context - this could be a weaker type like a Map as well
-        val policy = policy {
-            resourceTemplate = res1
+        val inGroup = SubjectInGroup<ExampleResource, String>(allowedSubject)
+        val resourceMatch = evaluator<Request<ExampleResource, String>, Boolean> {
+            """
+                resource.group == "Trading"
+            """.trimIndent()
+        }
+        val policy = policy<ExampleResource, String> {
+            resource = res1
             operation = "read-data"
-            subject = allowedSubject
-            verify = evaluator {
-                """
-                if (request.resource.group == "Trading" && request.subject.toString() == "g:fx-group")
-                    action.Allow
-                else 
-                    action.Deny
-                """.trimIndent()
+            verify = switch(inGroup and resourceMatch) {
+                case(true) {
+                    constant { Action.Allow }
+                }
+                default {
+                    constant { Action.Deny }
+                }
             }
         }
+
         val request = request {
             resource = res1
-            subject = allowedSubject
+            subject = user("jim", listOf(allowedSubject))
             operation = "read-data"
         }
-        assertEquals(Action.Allow, policy.verify(request))
+
+        assertEquals(Action.Allow, policy.evaluate(request))
+
+        val json = mapper.writeValueAsString(policy)
+        val policy2 = mapper.readValue<Policy<ExampleResource, String>>(json)
+
+        assertEquals(Action.Allow, policy2.evaluate(request))
     }
 
     @Test
     fun `that we can serialize and deserialize an evaluator and it still works`() {
-        val evaluator = evaluator<Any, Action> {"Action.Allow" }
-
+        val evaluator = evaluator<Any, Action> { "Action.Allow" }
         val json = mapper.writeValueAsString(evaluator)
-        @Suppress("UNCHECKED_CAST") val evaluator2 = mapper.readValue(json, Evaluator::class.java) as Evaluator<Any, Action>
-        val result = evaluator.resolve(mapOf("Action" to Action::class.java))
-        assertEquals(Action.Allow, result)
+        val evaluator2 = mapper.readValue<Evaluator<Any, Action>>(json)
+        assertEquals(evaluator.script, evaluator2.script)
+        assertEquals(evaluator, evaluator2)
     }
 }

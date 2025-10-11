@@ -1,12 +1,11 @@
 package io.dazraf.expressivo.dsl
 
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.Action
-import io.dazraf.expressivo.domain.ExampleResource
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.Subject.Companion.group
-import io.dazraf.io.dazraf.expressivo.domain.agnostic.Request
-import io.dazraf.io.dazraf.expressivo.dsl.Constant
-import io.dazraf.io.dazraf.expressivo.jackson.JacksonEnv
-import io.dazraf.io.dazraf.expressivo.dsl.constant
+import com.fasterxml.jackson.module.kotlin.readValue
+import io.dazraf.expressivo.authorisation.ExampleResource
+import io.dazraf.expressivo.authorisation.agnostic.Action
+import io.dazraf.expressivo.authorisation.core.Request
+import io.dazraf.expressivo.authorisation.core.group
+import io.dazraf.expressivo.jackson.JacksonEnv
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.mvel2.MVEL
@@ -18,7 +17,7 @@ class ConstantTest {
     fun `that we can serialize and deserialize a constant`() {
         val constant = constant(42)
         val json = JacksonEnv.mapper.writeValueAsString(constant)
-        val constant2 = mapper.readValue(json, Constant::class.java)
+        val constant2 = mapper.readValue<Constant<Any, Int>>(json)
         assertEquals(constant, constant2)
         assertEquals(42, constant.resolve(Unit))
     }

@@ -1,5 +1,10 @@
-package io.dazraf.io.dazraf.expressivo.dsl
+package io.dazraf.expressivo.dsl
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo
+import com.fasterxml.jackson.annotation.JsonTypeName
+
+@JsonTypeName("and")
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "@type")
 data class And<in Context>(
     val lhsProvider: Getter<Context, Boolean>,
     val rhsProvider: Getter<Context, Boolean>
@@ -11,7 +16,7 @@ data class And<in Context>(
 
 @JvmName("booleanAnd")
 infix fun Getter<Unit, Boolean>.and(other: Getter<Unit, Boolean>): And<Unit> =
-    And(other, this.lift())
+    And(other, this)
 
 @JvmName("thisLiftAnd")
 infix fun <Context> Getter<Unit, Boolean>.and(other: Getter<Context, Boolean>): And<Context> =
@@ -28,4 +33,4 @@ infix fun <Context> Boolean.and(rhs: Getter<Context, Boolean>): And<Context> =
     And(constant(this).lift(), rhs)
 
 infix fun <Context> Getter<Context, Boolean>.and(rhs: Boolean): And<Context> =
-    And(this,  constant(rhs).lift())
+    And(this, constant(rhs).lift())

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ba641b69-6917-4648-9445-01960409882a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/Policy.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/ResourceAttributes.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/ResourceMapper.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/Subject.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/SubjectInGroup.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Lift.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/AuthorisationClient.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/AuthorisationClientConfig.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/AuthorisationClientFactory.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/EndToEndTests.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/InMemoryAuthorisationClient.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/InMemoryConfiguration.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/InMemoryPolicyRepository.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/EqualityTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/LensTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/PropertyTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/experiment/Resource.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/experiment/SplittingResourcesTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/codeStyles/codeStyleConfig.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/Main.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/domain/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/domain/agnostic/Action.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/Action.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/domain/agnostic/Policy.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/domain/agnostic/Request.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/Request.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/domain/agnostic/Subject.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/domain/agnostic/VerificationContext.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/And.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/And.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Constant.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Constant.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Equality.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Equality.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Evaluator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Evaluator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Getter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Getter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/LensGetter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Lens.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Or.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Or.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Property.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Property.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Switch.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Switch.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/jackson/JacksonEnv.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/jackson/JacksonEnv.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/jackson/KClassSerializer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/jackson/KClassSerializer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/utils/TypesafeUtils.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/utils/TypesafeUtils.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/TypesafeUtilsTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/utils/TypesafeUtilsTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/domain/ExampleResource.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/ExampleResource.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/AndTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/AndTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/ConstantTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/ConstantTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/EvaluatorTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/EvaluatorTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/OrTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/OrTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/SerialisationTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/SerialisationTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/SwitchTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/SwitchTest.kt" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="customMavenHome" value="$USER_HOME$/.local/apache-maven-3.9.11" />
+        <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="33ueOaKzlQDesOgNLE2Fkdd228V" />
+  <component name="ProjectViewState">
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build expressivo.executor": "Run",
+    "Gradle.EndToEndTests.executor": "Run",
+    "Gradle.EndToEndTests.that we can create a policy repository.executor": "Run",
+    "Gradle.EndToEndTests.that we can register a policy and retrieve it.executor": "Run",
+    "Gradle.EndToEndTests.that we can setup a set of policies on a kind of resource.executor": "Run",
+    "Gradle.Tests in 'expressivo.test'.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "MavenSettings",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="Gradle.EndToEndTests.that we can register a policy and retrieve it">
+    <configuration name="EndToEndTests" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="EndToEndTests.that we can create a policy repository" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests.that we can create a policy repository&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="EndToEndTests.that we can register a policy and retrieve it" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests.that we can register a policy and retrieve it&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="EndToEndTests.that we can setup a set of policies on a kind of resource" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests.that we can setup a set of policies on a kind of resource&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="Tests in 'expressivo.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Gradle.EndToEndTests.that we can register a policy and retrieve it" />
+        <item itemvalue="Gradle.Tests in 'expressivo.test'" />
+        <item itemvalue="Gradle.EndToEndTests" />
+        <item itemvalue="Gradle.EndToEndTests.that we can create a policy repository" />
+        <item itemvalue="Gradle.EndToEndTests.that we can setup a set of policies on a kind of resource" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26927.53" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.26927.53" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ba641b69-6917-4648-9445-01960409882a" name="Changes" comment="" />
+      <created>1760171354142</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1760171354142</updated>
+      <workItem from="1760171355542" duration="63000" />
+      <workItem from="1760171428604" duration="6623000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
