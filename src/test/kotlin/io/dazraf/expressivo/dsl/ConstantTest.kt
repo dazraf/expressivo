@@ -2,7 +2,7 @@ package io.dazraf.expressivo.dsl
 
 import com.fasterxml.jackson.module.kotlin.readValue
 import io.dazraf.expressivo.authorisation.ExampleResource
-import io.dazraf.expressivo.authorisation.agnostic.Action
+import io.dazraf.expressivo.authorisation.core.Action
 import io.dazraf.expressivo.authorisation.core.Request
 import io.dazraf.expressivo.authorisation.core.group
 import io.dazraf.expressivo.jackson.JacksonEnv
@@ -24,7 +24,6 @@ class ConstantTest {
 
     @Test
     fun `that we can extract a property`() {
-
         val expression = """
             if (request.resource.group == "Finance" && request.subject.toString() == "g:special-group") {
                 Action.Allow

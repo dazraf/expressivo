@@ -2,13 +2,12 @@ package io.dazraf.expressivo.dsl
 
 import com.fasterxml.jackson.module.kotlin.readValue
 import io.dazraf.expressivo.authorisation.ExampleResource
-import io.dazraf.expressivo.authorisation.agnostic.Action
-import io.dazraf.expressivo.authorisation.agnostic.Policy
+import io.dazraf.expressivo.authorisation.core.Action
+import io.dazraf.expressivo.authorisation.core.Policy
 import io.dazraf.expressivo.authorisation.core.Request
 import io.dazraf.expressivo.authorisation.core.SubjectInGroup
-import io.dazraf.expressivo.authorisation.core.defaultResourceMapper
 import io.dazraf.expressivo.authorisation.core.group
-import io.dazraf.expressivo.authorisation.agnostic.policy
+import io.dazraf.expressivo.authorisation.core.policy
 import io.dazraf.expressivo.authorisation.core.request
 import io.dazraf.expressivo.authorisation.core.user
 import io.dazraf.expressivo.jackson.JacksonEnv.mapper

@@ -1,4 +1,4 @@
-package io.dazraf.expressivo.authorisation.agnostic
+package io.dazraf.expressivo.authorisation.core
 
 enum class Action {
     Undefined,

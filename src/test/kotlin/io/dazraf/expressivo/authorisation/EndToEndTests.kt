@@ -1,8 +1,7 @@
 package io.dazraf.expressivo.authorisation
 
 import io.dazraf.expressivo.authorisation.EndToEndTests.MyResourceAccessOperation.READ
-import io.dazraf.expressivo.authorisation.agnostic.Action
-import io.dazraf.expressivo.authorisation.agnostic.policy
+import io.dazraf.expressivo.authorisation.core.Action
 import io.dazraf.expressivo.authorisation.core.Request
 import io.dazraf.expressivo.authorisation.core.Subject
 import io.dazraf.expressivo.dsl.Getter
@@ -39,11 +38,10 @@ class EndToEndTests {
     fun `that we can create a policy repository`() {
         val repositoryKind = "document-access"
         val authClient: AuthorisationClient = AuthorisationClientFactory(InMemoryConfiguration).create()
-        val exampleResource = MyResource(company = "Acme", department = "Engineering", city = "London")
         val repository = authClient.createPolicyRepository<MyResource, MyResourceAccessOperation>(repositoryKind, MyResource::class)
         assertEquals(1, authClient.listPolicyKinds().size)
         assertEquals(repositoryKind, repository.kind)
-        assertSame(repository, authClient.getPolicyRepository<MyResource, MyResourceAccessOperation>("document-access"))
+        assertSame(repository, authClient.getPolicyRepository("document-access"))
     }
 
     @Test

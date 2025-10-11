@@ -1,19 +1,8 @@
-package io.dazraf.expressivo.authorisation.agnostic
+package io.dazraf.expressivo.authorisation.core
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonTypeName
-import io.dazraf.expressivo.authorisation.core.Request
-import io.dazraf.expressivo.authorisation.core.ResourceAttributes
-import io.dazraf.expressivo.authorisation.core.ResourceMapper
-import io.dazraf.expressivo.authorisation.core.defaultResourceMapper
 import io.dazraf.expressivo.dsl.Getter
-
-data class VerificationPayload<Resource : Any, Operation : Any>(
-    val request: Request<Resource, Operation>,
-    val policy: Policy<Resource, Operation>
-) {
-    val action: Class<Action> = Action::class.java
-}
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "@type")
 @JsonTypeName("policy")

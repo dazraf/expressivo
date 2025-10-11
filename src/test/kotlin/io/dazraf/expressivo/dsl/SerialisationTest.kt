@@ -2,6 +2,7 @@ package io.dazraf.expressivo.dsl
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import com.fasterxml.jackson.annotation.JsonTypeName
+import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
 import org.reflections.Reflections
 import org.reflections.scanners.Scanners
@@ -20,12 +21,12 @@ class SerialisationTest {
         )
         val result = reflections.getSubTypesOf(Getter::class.java)
         assertTrue(result.isNotEmpty(), "No implementations of Getter found")
-        result.forEach { it ->
+        result.forEach {
             val hasJsonTypeName = it.annotations.any { ann -> ann is JsonTypeName }
             assertTrue(hasJsonTypeName, "Missing JsonTypeName on ${it.name}")
             val jsonTypeInfo = it.annotations.filterIsInstance<JsonTypeInfo>()
-            assertTrue(jsonTypeInfo.size == 1, "Missing or multiple JsonTypeInfo on ${it.name}")
-            assertTrue(jsonTypeInfo[0].property == "@type", "JsonTypeInfo property must be '@type' on ${it.name}")
+            assertEquals(1, jsonTypeInfo.size, "Missing or multiple JsonTypeInfo on ${it.name}")
+            assertEquals("@type",jsonTypeInfo[0].property, "JsonTypeInfo property must be '@type' on ${it.name}")
         }
     }
 }

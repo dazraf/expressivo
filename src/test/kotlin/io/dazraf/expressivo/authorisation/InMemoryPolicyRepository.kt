@@ -1,7 +1,7 @@
 package io.dazraf.expressivo.authorisation
 
-import io.dazraf.expressivo.authorisation.agnostic.Policy
-import io.dazraf.expressivo.authorisation.agnostic.PolicyBuilder
+import io.dazraf.expressivo.authorisation.core.Policy
+import io.dazraf.expressivo.authorisation.core.PolicyBuilder
 import io.dazraf.expressivo.authorisation.core.PolicyRepository
 import io.dazraf.expressivo.authorisation.core.Request
 import io.dazraf.expressivo.authorisation.core.ResourceMapper
