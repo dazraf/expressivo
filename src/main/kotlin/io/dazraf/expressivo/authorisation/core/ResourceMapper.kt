@@ -18,7 +18,7 @@ fun <Resource : Any> defaultResourceMapper(resourceKlass: KClass<Resource>): Res
         override fun fromResource(resource: Resource): ResourceAttributes<Resource> {
             val map = when {
                 BasicTypes.isBasicType(resourceKlass) -> mapOf("value" to resource)
-                else -> resourceKlass.memberProperties
+                else -> resource::class.memberProperties
                     .map { it.name to it.call(resource) }
                     .filter { (_, v) -> v != null }
                     .associate { (k, v) -> k to v as Any }

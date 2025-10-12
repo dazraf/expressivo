@@ -19,7 +19,7 @@ class PolicyKindEntity(id: EntityID<Int>) : IntEntity(id) {
     var policyKind: PolicyKind
         get() = PolicyKind(kind, attributes.split(",").map { it.trim() }.toSet())
         set(value) {
-            kind = value.name
+            kind = value.kindName
             attributes = value.resourceAttributeNames.joinToString(",")
         }
 }

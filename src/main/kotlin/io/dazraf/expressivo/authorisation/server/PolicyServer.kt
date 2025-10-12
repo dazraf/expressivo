@@ -27,7 +27,3 @@ class PolicyServer(private val config: PolicyServerConfig) {
         }.start(wait = true)
     }
 }
-
-fun main() {
-    PolicyServer(inMemoryPolicyServerConfig()).start()
-}

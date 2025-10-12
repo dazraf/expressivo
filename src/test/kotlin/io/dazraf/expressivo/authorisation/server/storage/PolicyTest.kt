@@ -45,7 +45,7 @@ class PolicyTest: AbstractDatabaseTest() {
 
         // SAVE Policy
         transaction {
-            val policyKindEntity = PolicyKindEntity.find { PolicyKindTable.kind eq policyKind1.name }.first()
+            val policyKindEntity = PolicyKindEntity.find { PolicyKindTable.kind eq policyKind1.kindName }.first()
             PolicyEntity.new {
                 this.policy = policy1
                 this.kind = policyKindEntity
