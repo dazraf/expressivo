@@ -7,8 +7,8 @@ import java.io.Serializable
 import org.mvel2.MVEL
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "@type")
-@JsonTypeName("evaluator")
-data class Evaluator<in C, V : Any>(val script: String, val resultClass: Class<V>) : Getter<C, V> {
+@JsonTypeName("script")
+data class Script<in C, V : Any>(val script: String, val resultClass: Class<V>) : Getter<C, V> {
     private val compiledScript: Serializable = MVEL.compileExpression(script)
     override fun resolve(context: C): V {
         val result: Any? = MVEL.executeExpression(compiledScript, context)
@@ -17,5 +17,5 @@ data class Evaluator<in C, V : Any>(val script: String, val resultClass: Class<V
     }
 }
 
-inline fun <C, reified V : Any> evaluator(scriptProvider: () -> String): Evaluator<C, V> =
-    Evaluator(scriptProvider(), V::class.java)
+inline fun <C, reified V : Any> evaluator(scriptProvider: () -> String): Script<C, V> =
+    Script(scriptProvider(), V::class.java)

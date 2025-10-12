@@ -1,5 +1,6 @@
 package io.dazraf.expressivo.authorisation.core
 
+import io.dazraf.expressivo.utils.BasicTypes
 import kotlin.reflect.KClass
 import kotlin.reflect.full.memberProperties
 
@@ -15,10 +16,13 @@ fun <Resource : Any> defaultResourceMapper(resourceKlass: KClass<Resource>): Res
         }
 
         override fun fromResource(resource: Resource): ResourceAttributes<Resource> {
-            val map = resourceKlass.memberProperties
-                .map { it.name to it.call(resource) }
-                .filter { (_, v) -> v != null }
-                .associate { (k, v) -> k to v as Any }
+            val map = when {
+                BasicTypes.isBasicType(resourceKlass) -> mapOf("value" to resource)
+                else -> resourceKlass.memberProperties
+                    .map { it.name to it.call(resource) }
+                    .filter { (_, v) -> v != null }
+                    .associate { (k, v) -> k to v as Any }
+            }
             return ResourceAttributes(map)
         }
     }

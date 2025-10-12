@@ -21,7 +21,7 @@ class EvaluatorTest {
 
     @Test
     fun `should evaluate script and return result as Int`() {
-        val provider = Evaluator<AdditionParams, Int>("x + y", Int::class.java)
+        val provider = Script<AdditionParams, Int>("x + y", Int::class.java)
         val context = AdditionParams(2, 3)
         val result = provider.resolve(context)
         assertEquals(5, result)
@@ -29,7 +29,7 @@ class EvaluatorTest {
 
     @Test
     fun `should throw ClassCastException if result type does not match`() {
-        val provider = Evaluator<AdditionParams, String>("x + y", String::class.java)
+        val provider = Script<AdditionParams, String>("x + y", String::class.java)
         val context = AdditionParams(2, 3)
         assertThrows(ClassCastException::class.java) {
             provider.resolve(context)
@@ -38,7 +38,7 @@ class EvaluatorTest {
 
     @Test
     fun `should evaluate script and return result as String`() {
-        val provider = Evaluator<AdditionParams, String>("'sum=' + (x + y)", String::class.java)
+        val provider = Script<AdditionParams, String>("'sum=' + (x + y)", String::class.java)
         val context = AdditionParams(2, 3)
         val result = provider.resolve(context)
         assertEquals("sum=5", result)
@@ -87,10 +87,10 @@ class EvaluatorTest {
 
     @Test
     fun `that we can serialize and deserialize an evaluator and it still works`() {
-        val evaluator = evaluator<Any, Action> { "Action.Allow" }
-        val json = mapper.writeValueAsString(evaluator)
-        val evaluator2 = mapper.readValue<Evaluator<Any, Action>>(json)
-        assertEquals(evaluator.script, evaluator2.script)
-        assertEquals(evaluator, evaluator2)
+        val script1 = evaluator<Any, Action> { "Action.Allow" }
+        val json = mapper.writeValueAsString(script1)
+        val script2 = mapper.readValue<Script<Any, Action>>(json)
+        assertEquals(script1.script, script2.script)
+        assertEquals(script1, script2)
     }
 }
