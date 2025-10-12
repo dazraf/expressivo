@@ -11,7 +11,7 @@ import io.ktor.server.routing.routing
 fun Application.policyModule() {
     routing {
         get("/policy") {
-            val testPolicy = policy<String, String> {
+            val testPolicy = policy<String> {
                 name = "example"
                 description = "my policy"
                 resource = "document"

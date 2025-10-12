@@ -35,7 +35,7 @@ class EndToEndTests {
         val policyKinds = authClient.listPolicyKinds()
         assertTrue(policyKinds.isEmpty())
         assertFails {
-            authClient.getPolicyRepository<MyResource, MyResourceAccessOperation>("unknown kind")
+            authClient.getPolicyRepository<MyResource>("unknown kind")
         }
     }
 
@@ -43,7 +43,7 @@ class EndToEndTests {
     fun `that we can create a policy repository`() {
         val repositoryKind = "test-kind-1"
         val authClient: AuthorisationClient = AuthorisationClientFactory(InMemoryConfiguration).create()
-        val policyRepository = authClient.createPolicyRepository<MyResource, MyResourceAccessOperation>(repositoryKind, MyResource::class)
+        val policyRepository = authClient.createPolicyRepository<MyResource>(repositoryKind, MyResource::class)
         assertEquals(1, authClient.listPolicyKinds().size)
         assertEquals(repositoryKind, policyRepository.kind)
         assertSame(policyRepository, authClient.getPolicyRepository(repositoryKind))
@@ -53,16 +53,16 @@ class EndToEndTests {
     fun `that we can register a policy and retrieve it`() {
         val repositoryKind = "test-kind-2"
         val authClient: AuthorisationClient = AuthorisationClientFactory(InMemoryConfiguration).create()
-        val repository = authClient.createPolicyRepository<MyResource, MyResourceAccessOperation>(repositoryKind)
+        val repository = authClient.createPolicyRepository<MyResource>(repositoryKind)
         val p1 = repository.createPolicy {
             resource = MyResource(company = "Acme", city = "London")
-            operation = READ
+            operation = READ.name
             verify = Getter { Action.Allow }
         }
         val policies = repository.findPolicies(Request(
             MyResource(company = "Acme", "Sales", "London", "doc-1"),
             Subject.User("user-1"),
-            READ
+            READ.name
         ))
         assertEquals(1, policies.size)
         assertSame(p1, policies[0])
@@ -72,17 +72,17 @@ class EndToEndTests {
     fun `that we can register a policy with partial resource and match correctly`() {
         val repositoryKind = "test-kind-3"
         val authClient: AuthorisationClient = AuthorisationClientFactory(InMemoryConfiguration).create()
-        val repository = authClient.createPolicyRepository<MyResource, MyResourceAccessOperation>(repositoryKind)
+        val repository = authClient.createPolicyRepository<MyResource>(repositoryKind)
         repository.createPolicy {
             resource = MyResource(company = "Acme", city = "London")
-            operation = READ
+            operation = READ.name
             verify = Getter { Action.Allow }
         }
 
         val request = Request(
             MyResource(company = "Acme", "Sales", "London", "doc-1"),
             Subject.User("user-1"),
-            READ
+            READ.name
         )
         val result = repository.verifyRequest(request)
         assertEquals(Action.Allow, result)

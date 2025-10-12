@@ -1,26 +1,26 @@
 package io.dazraf.expressivo.authorisation.core
 
-interface PolicyRepository<Resource : Any, Operation : Any> {
+interface PolicyRepository<Resource : Any> {
     val kind: String
     val resourceAttributeNames: Set<String>
 
-    val allPolicies: List<Policy<Resource, Operation>>
-    fun findPolicies(request: Request<Resource, Operation>): List<Policy<Resource, Operation>>
-    fun savePolicy(policy: Policy<Resource, Operation>)
+    val allPolicies: List<Policy<Resource>>
+    fun findPolicies(request: Request<Resource>): List<Policy<Resource>>
+    fun savePolicy(policy: Policy<Resource>)
 }
 
-fun <R : Any, O : Any> PolicyRepository<R, O>.verifyRequest(request: Request<R, O>): Action {
+fun <Resource : Any> PolicyRepository<Resource>.verifyRequest(request: Request<Resource>): Action {
     return findPolicies(request).stream()
         .map { policy -> policy.evaluate(request) }
         .filter { it == Action.Deny }
         .findFirst().orElse(Action.Allow)
 }
 
-inline fun <reified R : Any, O : Any> PolicyRepository<R, O>.createPolicy(
-    resourceMapper: ResourceMapper<R> = defaultResourceMapper(R::class),
-    block: PolicyBuilder<R, O>.() -> Unit
-): Policy<R, O> {
-    val policy = PolicyBuilder<R, O>(resourceMapper).apply(block).build()
+inline fun <reified Resource : Any> PolicyRepository<Resource>.createPolicy(
+    resourceMapper: ResourceMapper<Resource> = defaultResourceMapper(Resource::class),
+    block: PolicyBuilder<Resource>.() -> Unit
+): Policy<Resource> {
+    val policy = PolicyBuilder<Resource>(resourceMapper).apply(block).build()
     savePolicy(policy)
     return policy
 }

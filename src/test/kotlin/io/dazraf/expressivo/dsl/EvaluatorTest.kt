@@ -52,13 +52,13 @@ class EvaluatorTest {
         group("finance-group")
 
         // set up a context - this could be a weaker type like a Map as well
-        val inGroup = SubjectInGroup<ExampleResource, String>(allowedSubject)
-        val resourceMatch = evaluator<Request<ExampleResource, String>, Boolean> {
+        val inGroup = SubjectInGroup<ExampleResource>(allowedSubject)
+        val resourceMatch = evaluator<Request<ExampleResource>, Boolean> {
             """
                 resource.group == "Trading"
             """.trimIndent()
         }
-        val policy = policy<ExampleResource, String> {
+        val policy = policy<ExampleResource> {
             resource = res1
             operation = "read-data"
             verify = switch(inGroup and resourceMatch) {
@@ -80,7 +80,7 @@ class EvaluatorTest {
         assertEquals(Action.Allow, policy.evaluate(request))
 
         val json = mapper.writeValueAsString(policy)
-        val policy2 = mapper.readValue<Policy<ExampleResource, String>>(json)
+        val policy2 = mapper.readValue<Policy<ExampleResource>>(json)
 
         assertEquals(Action.Allow, policy2.evaluate(request))
     }

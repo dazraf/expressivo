@@ -27,13 +27,13 @@ class PolicyTest: AbstractDatabaseTest() {
     fun `that we can create a policy kind and policy and retrieve them`() {
         val policyKind1 = PolicyKind("kind-1", resourceMapper.resourceAttributeNames)
         // SAVE PolicyKind
-        val policy1 = policy<MyResource, MyResourceOps> {
+        val policy1 = policy<MyResource> {
             name = "policy-1"
             description = "my policy"
             resource = MyResource(
                 company = "my-company"
             )
-            operation = MyResourceOps.Read
+            operation = MyResourceOps.Read.name
             verify = constant { Action.Allow }
         }
         // SAVE Policy

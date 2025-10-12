@@ -23,7 +23,7 @@ class PolicyEntity(id: EntityID<Int>) : IntEntity(id) {
     var kind by PolicyKindEntity referencedOn PolicyTable.kind
     var json by PolicyTable.json
 
-    var policy: Policy<*, *>
+    var policy: Policy<*>
         get() = mapper.readValue(json)
         set(value) {
             name = value.name

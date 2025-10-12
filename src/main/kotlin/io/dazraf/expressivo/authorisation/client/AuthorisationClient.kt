@@ -11,15 +11,15 @@ interface AuthorisationClient {
 
     fun listPolicyKinds(): List<PolicyKind>
 
-    fun <Resource : Any, Operation : Any> createPolicyRepository(
+    fun <Resource : Any> createPolicyRepository(
         policyKind: String,
         resourceClass: KClass<Resource>,
         resourceMapper: ResourceMapper<Resource> = defaultResourceMapper(resourceClass)
-    ): PolicyRepository<Resource, Operation>
+    ): PolicyRepository<Resource>
 
-    fun <Resource : Any, Operation : Any> getPolicyRepository(kindName: String): PolicyRepository<Resource, Operation>
+    fun <Resource : Any> getPolicyRepository(kindName: String): PolicyRepository<Resource>
 }
 
-inline fun <reified Resource : Any, Operation : Any> AuthorisationClient.createPolicyRepository(policyKind: String) =
-    createPolicyRepository<Resource, Operation>(policyKind, Resource::class)
+inline fun <reified Resource : Any> AuthorisationClient.createPolicyRepository(policyKind: String) =
+    createPolicyRepository<Resource>(policyKind, Resource::class)
 

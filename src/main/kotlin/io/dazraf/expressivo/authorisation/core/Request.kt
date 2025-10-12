@@ -1,19 +1,19 @@
 package io.dazraf.expressivo.authorisation.core
 
-data class Request<Resource : Any, Operation : Any>(
+data class Request<Resource : Any>(
     val resource: Resource,
     val subject: Subject,
-    val operation: Operation
+    val operation: String
 )
 
-class RequestBuilder<R : Any, O : Any> {
-    lateinit var resource: R
+class RequestBuilder<Resource : Any> {
+    lateinit var resource: Resource
     lateinit var subject: Subject
-    lateinit var operation: O
+    lateinit var operation: String
 }
 
-fun <R : Any, O : Any> request(block: RequestBuilder<R, O>.() -> Unit): Request<R, O> {
-    val builder = RequestBuilder<R, O>()
+fun <Resource : Any> request(block: RequestBuilder<Resource>.() -> Unit): Request<Resource> {
+    val builder = RequestBuilder<Resource>()
     builder.apply(block)
     return Request(
         builder.resource,
