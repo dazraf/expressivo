@@ -4,19 +4,10 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ba641b69-6917-4648-9445-01960409882a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyServer.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyServerConfig.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/utils/Logging.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/logback.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/ResourceAttributes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/ResourceAttributes.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/ResourceMapper.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/ResourceMapper.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Evaluator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Script.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Getter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/dsl/Getter.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/jackson/JacksonEnv.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/jackson/JacksonEnv.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/EvaluatorTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/dsl/EvaluatorTest.kt" afterDir="false" />
+    <list default="true" id="ba641b69-6917-4648-9445-01960409882a" name="Changes" comment="Add BasicTypes utility and configure Ktor server with logging and health check endpoint">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/HealthModule.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyModule.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyServer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyServer.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -261,7 +252,7 @@
       <workItem from="1760171428604" duration="6814000" />
       <workItem from="1760187369696" duration="5519000" />
       <workItem from="1760262694853" duration="778000" />
-      <workItem from="1760263476814" duration="2445000" />
+      <workItem from="1760263476814" duration="3217000" />
     </task>
     <task id="LOCAL-00001" summary="Add authorisation client and policy management components">
       <option name="closed" value="true" />
@@ -295,7 +286,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760197082946</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Add BasicTypes utility and configure Ktor server with logging and health check endpoint">
+      <option name="closed" value="true" />
+      <created>1760269811045</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1760269811045</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -306,7 +305,8 @@
     <MESSAGE value="Add PolicyRepository interface for policy management" />
     <MESSAGE value="Refactor authorisation package structure and add code style configuration" />
     <MESSAGE value="Refactor authorisation package structure and move client-related classes to a new client package. Added verifyRequest to PolicyRepository." />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor authorisation package structure and move client-related classes to a new client package. Added verifyRequest to PolicyRepository." />
+    <MESSAGE value="Add BasicTypes utility and configure Ktor server with logging and health check endpoint" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add BasicTypes utility and configure Ktor server with logging and health check endpoint" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

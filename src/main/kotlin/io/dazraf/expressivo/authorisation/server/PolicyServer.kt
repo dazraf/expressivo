@@ -29,21 +29,8 @@ class PolicyServer(private val config: PolicyServerConfig) {
                     JacksonEnv.initializeMapper(this)
                 }
             }
-            routing {
-                get("/health") {
-                    call.respondText("I'm a healthy server")
-                }
-                get("/policy") {
-                    val p = policy<String, String> {
-                        name = "example"
-                        description = "my policy"
-                        resource = "document"
-                        operation = "read"
-                        verify = constant { Action.Allow }
-                    }
-                    call.respond(p)
-                }
-            }
+            healthModule()
+            policyModule()
         }.start(wait = true)
     }
 }
