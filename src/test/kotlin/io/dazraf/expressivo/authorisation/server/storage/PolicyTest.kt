@@ -26,7 +26,13 @@ class PolicyTest: AbstractDatabaseTest() {
     @Test
     fun `that we can create a policy kind and policy and retrieve them`() {
         val policyKind1 = PolicyKind("kind-1", resourceMapper.resourceAttributeNames)
+
         // SAVE PolicyKind
+        transaction {
+            PolicyKindEntity.new {
+                this.policyKind = policyKind1
+            }
+        }
         val policy1 = policy<MyResource> {
             name = "policy-1"
             description = "my policy"
@@ -36,11 +42,9 @@ class PolicyTest: AbstractDatabaseTest() {
             operation = MyResourceOps.Read.name
             verify = constant { Action.Allow }
         }
+
         // SAVE Policy
         transaction {
-            PolicyKindEntity.new {
-                this.policyKind = policyKind1
-            }
             val policyKindEntity = PolicyKindEntity.find { PolicyKindTable.kind eq policyKind1.name }.first()
             PolicyEntity.new {
                 this.policy = policy1
@@ -48,11 +52,10 @@ class PolicyTest: AbstractDatabaseTest() {
             }
         }
 
+        // LOAD and CHECK
         val policies = transaction {
             PolicyEntity.all().map { it.policy }
         }
-        assertEquals(1, policies.size)
-        val loadedPolicy = policies.first()
-        assertEquals(policy1, loadedPolicy)
+        assertEquals(listOf(policy1), policies)
     }
 }
