@@ -1,5 +1,6 @@
 package io.dazraf.expressivo.authorisation.client
 
+import io.dazraf.expressivo.authorisation.core.PolicyKind
 import io.dazraf.expressivo.authorisation.core.PolicyRepository
 import io.dazraf.expressivo.authorisation.core.ResourceMapper
 import io.dazraf.expressivo.authorisation.core.defaultResourceMapper
@@ -7,9 +8,8 @@ import kotlin.reflect.KClass
 
 
 interface AuthorisationClient {
-    data class AuthorisationKind(val name: String, val resourceAttributeNames: Set<String>)
 
-    fun listPolicyKinds(): List<AuthorisationKind>
+    fun listPolicyKinds(): List<PolicyKind>
 
     fun <Resource : Any, Operation : Any> createPolicyRepository(
         policyKind: String,

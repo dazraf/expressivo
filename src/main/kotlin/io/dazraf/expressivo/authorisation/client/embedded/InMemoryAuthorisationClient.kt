@@ -1,15 +1,16 @@
 package io.dazraf.expressivo.authorisation.client.embedded
 
 import io.dazraf.expressivo.authorisation.client.AuthorisationClient
+import io.dazraf.expressivo.authorisation.core.PolicyKind
 import io.dazraf.expressivo.authorisation.core.PolicyRepository
 import io.dazraf.expressivo.authorisation.core.ResourceMapper
 import kotlin.reflect.KClass
 
 class InMemoryAuthorisationClient : AuthorisationClient {
     private val kinds = mutableMapOf<String, InMemoryPolicyRepository<*, *>>()
-    override fun listPolicyKinds(): List<AuthorisationClient.AuthorisationKind> {
+    override fun listPolicyKinds(): List<PolicyKind> {
         return kinds.values.map {
-            AuthorisationClient.AuthorisationKind(it.kind, it.resourceAttributeNames)
+            PolicyKind(it.kind, it.resourceAttributeNames)
         }
     }
 

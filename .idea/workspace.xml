@@ -4,10 +4,21 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ba641b69-6917-4648-9445-01960409882a" name="Changes" comment="Add BasicTypes utility and configure Ktor server with logging and health check endpoint">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/HealthModule.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyModule.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyServer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/PolicyServer.kt" afterDir="false" />
+    <list default="true" id="ba641b69-6917-4648-9445-01960409882a" name="Changes" comment="Remove unused imports in PolicyServer.kt">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/PolicyKind.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/storage/PersistentPolicy.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/server/storage/PersistentPolicyKind.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/server/storage/AbstractDatabaseTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/server/storage/PolicyKindTest.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/server/storage/PolicyTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/client/AuthorisationClient.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/client/AuthorisationClient.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/client/embedded/InMemoryAuthorisationClient.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/client/embedded/InMemoryAuthorisationClient.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/client/embedded/InMemoryPolicyRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/client/embedded/InMemoryPolicyRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/PolicyRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/PolicyRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/Request.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/io/dazraf/expressivo/authorisation/core/Request.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/EndToEndTests.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/EndToEndTests.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,6 +63,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Kotlin JUnit5 Test Class" />
         <option value="Kotlin Class" />
       </list>
     </option>
@@ -91,6 +103,9 @@
     "Gradle.EndToEndTests.that we can register a policy and retrieve it.executor": "Run",
     "Gradle.EndToEndTests.that we can register a policy with partial resource and match correctly.executor": "Run",
     "Gradle.EndToEndTests.that we can setup a set of policies on a kind of resource.executor": "Run",
+    "Gradle.PolicyKindTest.executor": "Debug",
+    "Gradle.PolicyKindTest.that we can save and retrieve a policy kind.executor": "Run",
+    "Gradle.PolicyTest.that we can create a policy kind and policy and retrieve them.executor": "Debug",
     "Gradle.Tests in 'expressivo.test'.executor": "Run",
     "Gradle.expressivo [:io.dazraf.expressivo.authorisation.server.PolicyServerKt.main()].executor": "Run",
     "Gradle.expressivo [:io.dazraf.expressivo.authorisation.server.PolilcyServerKt.main()].executor": "Run",
@@ -98,6 +113,8 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -112,17 +129,25 @@
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CreateTestDialog.Recents.Supers">
+      <recent name="" />
+    </key>
     <key name="CreateKotlinClassDialog.RecentsKey">
       <recent name="io.dazraf.expressivo.authorisation.server" />
     </key>
+    <key name="CreateTestDialog.RecentsKey">
+      <recent name="io.dazraf.expressivo.authorisation.server.storage" />
+    </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="io.dazraf.expressivo.authorisation.core" />
+      <recent name="io.dazraf.expressivo.authorisation.server.storage" />
       <recent name="io.dazraf.expressivo.authorisation.client.embedded" />
       <recent name="io.dazraf.expressivo.authorisation.client" />
       <recent name="io.dazraf.expressivo.authorisation" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.PolicyServerKt">
-    <configuration name="EndToEndTests" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.PolicyTest.that we can create a policy kind and policy and retrieve them">
+    <configuration name="PolicyKindTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -135,7 +160,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests&quot;" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.server.storage.PolicyKindTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -146,7 +171,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="EndToEndTests.that we can create a policy repository" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="PolicyKindTest.that we can save and retrieve a policy kind" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -159,7 +184,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests.that we can create a policy repository&quot;" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.server.storage.PolicyKindTest.that we can save and retrieve a policy kind&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -170,7 +195,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="EndToEndTests.that we can register a policy with partial resource and match correctly" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="PolicyTest.that we can create a policy kind and policy and retrieve them" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -183,7 +208,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;io.dazraf.expressivo.authorisation.EndToEndTests.that we can register a policy with partial resource and match correctly&quot;" />
+            <option value="&quot;io.dazraf.expressivo.authorisation.server.storage.PolicyTest.that we can create a policy kind and policy and retrieve them&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -225,11 +250,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.PolicyTest.that we can create a policy kind and policy and retrieve them" />
+        <item itemvalue="Gradle.PolicyKindTest" />
+        <item itemvalue="Gradle.PolicyKindTest.that we can save and retrieve a policy kind" />
         <item itemvalue="Gradle.Tests in 'expressivo.test'" />
         <item itemvalue="Kotlin.PolicyServerKt" />
-        <item itemvalue="Gradle.EndToEndTests.that we can create a policy repository" />
-        <item itemvalue="Gradle.EndToEndTests" />
-        <item itemvalue="Gradle.EndToEndTests.that we can register a policy with partial resource and match correctly" />
       </list>
     </recent_temporary>
   </component>
@@ -252,7 +277,7 @@
       <workItem from="1760171428604" duration="6814000" />
       <workItem from="1760187369696" duration="5519000" />
       <workItem from="1760262694853" duration="778000" />
-      <workItem from="1760263476814" duration="3217000" />
+      <workItem from="1760263476814" duration="12759000" />
     </task>
     <task id="LOCAL-00001" summary="Add authorisation client and policy management components">
       <option name="closed" value="true" />
@@ -294,7 +319,23 @@
       <option name="project" value="LOCAL" />
       <updated>1760269811045</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Add health and policy modules to Ktor server">
+      <option name="closed" value="true" />
+      <created>1760270104452</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760270104452</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Remove unused imports in PolicyServer.kt">
+      <option name="closed" value="true" />
+      <created>1760270202411</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1760270202411</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -306,7 +347,20 @@
     <MESSAGE value="Refactor authorisation package structure and add code style configuration" />
     <MESSAGE value="Refactor authorisation package structure and move client-related classes to a new client package. Added verifyRequest to PolicyRepository." />
     <MESSAGE value="Add BasicTypes utility and configure Ktor server with logging and health check endpoint" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add BasicTypes utility and configure Ktor server with logging and health check endpoint" />
+    <MESSAGE value="Add health and policy modules to Ktor server" />
+    <MESSAGE value="Remove unused imports in PolicyServer.kt" />
+    <option name="LAST_COMMIT_MESSAGE" value="Remove unused imports in PolicyServer.kt" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/test/kotlin/io/dazraf/expressivo/authorisation/server/storage/PolicyTest.kt</url>
+          <line>55</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

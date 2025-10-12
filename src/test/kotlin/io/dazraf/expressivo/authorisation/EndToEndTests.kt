@@ -8,6 +8,8 @@ import io.dazraf.expressivo.authorisation.client.createPolicyRepository
 import io.dazraf.expressivo.authorisation.core.Action
 import io.dazraf.expressivo.authorisation.core.Request
 import io.dazraf.expressivo.authorisation.core.Subject
+import io.dazraf.expressivo.authorisation.core.createPolicy
+import io.dazraf.expressivo.authorisation.core.verifyRequest
 import io.dazraf.expressivo.dsl.Getter
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -24,8 +26,7 @@ class EndToEndTests {
     )
 
     enum class MyResourceAccessOperation {
-        READ,
-        WRITE
+        READ
     }
 
     @Test
