@@ -43,7 +43,7 @@ class EndToEndTests {
     fun `that we can create a policy repository`() {
         val repositoryKind = "test-kind-1"
         val authClient: AuthorisationClient = AuthorisationClientFactory(InMemoryConfiguration).create()
-        val policyRepository = authClient.createPolicyRepository<MyResource>(repositoryKind, MyResource::class)
+        val policyRepository = authClient.createPolicyRepository(repositoryKind, MyResource::class)
         assertEquals(1, authClient.listPolicyKinds().size)
         assertEquals(repositoryKind, policyRepository.kind)
         assertSame(policyRepository, authClient.getPolicyRepository(repositoryKind))

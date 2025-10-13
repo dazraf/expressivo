@@ -61,7 +61,7 @@ class PersistentPolicyRepositoryTest : AbstractDatabaseTest() {
 
     @Test
     fun `findPolicies returns empty when no policies match`() {
-        val request = Request<TestResource>(
+        val request = Request(
             resource = TestResource("foo", "bar"),
             operation = "read",
             subject = Subject.User("user1")

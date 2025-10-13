@@ -21,5 +21,5 @@ interface AuthorisationClient {
 }
 
 inline fun <reified Resource : Any> AuthorisationClient.createPolicyRepository(policyKind: String) =
-    createPolicyRepository<Resource>(policyKind, Resource::class)
+    createPolicyRepository(policyKind, Resource::class)
 

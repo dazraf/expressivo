@@ -32,4 +32,4 @@ class PolicyBuilder<Resource : Any>(
 inline fun <reified Resource : Any> policy(
     resourceMapper: ResourceMapper<Resource> = defaultResourceMapper(Resource::class),
     block: PolicyBuilder<Resource>.() -> Unit
-) = PolicyBuilder<Resource>(resourceMapper).apply(block).build()
+) = PolicyBuilder(resourceMapper).apply(block).build()

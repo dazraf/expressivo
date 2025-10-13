@@ -20,7 +20,7 @@ inline fun <reified Resource : Any> PolicyRepository<Resource>.createPolicy(
     resourceMapper: ResourceMapper<Resource> = defaultResourceMapper(Resource::class),
     block: PolicyBuilder<Resource>.() -> Unit
 ): Policy<Resource> {
-    val policy = PolicyBuilder<Resource>(resourceMapper).apply(block).build()
+    val policy = PolicyBuilder(resourceMapper).apply(block).build()
     savePolicy(policy)
     return policy
 }

@@ -22,7 +22,7 @@ class InMemoryAuthorisationClient : AuthorisationClient {
         if (kinds.containsKey(policyKind)) {
             error("Kind already registered: $policyKind")
         }
-        val policyRepository = InMemoryPolicyRepository<Resource>(policyKind, resourceClass, resourceMapper)
+        val policyRepository = InMemoryPolicyRepository(policyKind, resourceClass, resourceMapper)
         kinds[policyKind] = policyRepository
         return policyRepository
     }
